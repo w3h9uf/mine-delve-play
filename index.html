@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mine Delve — Roguelike Minesweeper</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232B2622'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34'%3E%E2%9B%8F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge" aria-hidden="true">⛏️</span>
+        <div>
+          <h1 class="title">MINE DELVE</h1>
+          <p class="sub" id="mode-sub">5-Floor Vault Run</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-mode" class="chip-btn" type="button">Daily Vault</button>
+        <button id="btn-new" class="chip-btn" type="button">New Run</button>
+        <button id="btn-mute" class="chip-btn" type="button" aria-pressed="false" title="Sound">🔊</button>
+      </div>
+    </header>
+
+    <section class="stats-bar">
+      <div class="stat-pill">
+        <span class="stat-label">FLOOR</span>
+        <span class="stat-val" id="stat-floor">1 / 5</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">HEARTS</span>
+        <span class="stat-val hearts" id="stat-hearts">❤️❤️</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">BANKED</span>
+        <span class="stat-val gold" id="stat-banked">0g</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">FLOOR LOOT</span>
+        <span class="stat-val loot" id="stat-loot">+0g (1.0×)</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">MINES</span>
+        <span class="stat-val" id="stat-mines">6</span>
+      </div>
+    </section>
+
+    <div class="relic-bar" id="relic-bar" aria-label="Active relics">
+      <span class="relic-hint" id="floor-hint">Tap any tile to start digging (first click is always safe). Uncover 45% or find the 🪜 stairs to descend & pick a relic!</span>
+    </div>
+
+    <main class="board-stage">
+      <div id="grid" class="dungeon-grid" role="grid" aria-label="Dungeon minesweeper grid"></div>
+    </main>
+
+    <footer class="controls-bar">
+      <button id="btn-flag-mode" class="btn tool" type="button" aria-pressed="false">⛏️ Mode: Dig</button>
+      <button id="btn-descend" class="btn descend" type="button" disabled>🪜 Dig 45% to Unlock Stairs</button>
+    </footer>
+  </div>
+
+  <!-- Relic Selection Modal (Between Floors) -->
+  <div id="modal-relic" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="relic-title">
+    <div class="modal-card">
+      <div class="modal-kicker" id="relic-bank-note">FLOOR BANKED</div>
+      <h2 id="relic-title" class="modal-title">Choose 1 Relic</h2>
+      <p class="modal-sub">Pick a tool for the deeper vault floors:</p>
+      <div id="relic-choices" class="relic-choices"></div>
+    </div>
+  </div>
+
+  <!-- End of Run Modal (Victory or Bust) -->
+  <div id="modal-end" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="end-title">
+    <div class="modal-card">
+      <div class="end-icon" id="end-icon">🏆</div>
+      <h2 id="end-title" class="modal-title">Vault Conquered!</h2>
+      <p id="end-body" class="modal-sub"></p>
+      <div id="end-stats" class="end-stats"></div>
+      <div class="modal-actions">
+        <button id="btn-play-again" class="btn primary" type="button">Delve Again</button>
+        <button id="btn-switch-daily" class="btn secondary" type="button">Try Daily Vault</button>
+        <button id="btn-share" class="btn ghost" type="button">Copy Score</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
